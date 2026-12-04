@@ -1,0 +1,261 @@
+/*
+ * Diagram block: a Venn of two or three strengths and what they add up to, or a step flow.
+ * Crisp geometry in the site's own palette; every word is real text beside or over the drawing.
+ * Each site sets its circle colours with --diagram-color-1, -2 and -3 in :root.
+ */
+.diagram {
+  --diagram-1: var(--diagram-color-1, var(--link-color));
+  --diagram-2: var(--diagram-color-2, var(--link-color));
+  --diagram-3: var(--diagram-color-3, var(--link-color));
+
+  margin: 2em 0 2.5em;
+}
+
+.diagram .diagram-title {
+  margin: 0 0 0.25em;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xs);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.diagram .diagram-desc {
+  color: var(--muted-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+}
+
+.diagram .diagram-desc > :last-child {
+  margin-bottom: 0;
+}
+
+/* venn */
+.diagram.venn {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.diagram .diagram-venn-figure {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  aspect-ratio: 400 / 380;
+  container-type: inline-size;
+}
+
+.diagram .diagram-venn-figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.diagram .diagram-set {
+  fill-opacity: 0.1;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.diagram .diagram-set-1 {
+  fill: var(--diagram-1);
+  stroke: var(--diagram-1);
+}
+
+.diagram .diagram-set-2 {
+  fill: var(--diagram-2);
+  stroke: var(--diagram-2);
+}
+
+.diagram .diagram-set-3 {
+  fill: var(--diagram-3);
+  stroke: var(--diagram-3);
+}
+
+.diagram .diagram-venn-label,
+.diagram .diagram-venn-centre {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.diagram .diagram-venn-label {
+  width: 23%;
+  font-size: clamp(0.6875rem, 3.2cqi, 0.9375rem);
+}
+
+/* the bottom circle has more room below the overlaps */
+.diagram .diagram-venn-label-3 {
+  width: 34%;
+}
+
+.diagram .diagram-venn-centre {
+  width: 22%;
+  padding: 0.5em 0.4em 0.4em;
+  border-radius: 999px;
+  background: var(--background-color);
+  box-shadow: 0 0 0 1.5px var(--text-color);
+  font-size: clamp(0.625rem, 2.6cqi, 0.75rem);
+}
+
+.diagram .diagram-venn-list {
+  display: grid;
+  gap: 20px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.diagram .diagram-venn-item {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  column-gap: 14px;
+  max-width: none;
+}
+
+.diagram .diagram-venn-item::before {
+  content: '';
+  grid-row: 1 / span 2;
+  width: 12px;
+  height: 12px;
+  margin-top: 0.4em;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.diagram .diagram-venn-item-1 { --swatch: var(--diagram-1); }
+.diagram .diagram-venn-item-2 { --swatch: var(--diagram-2); }
+.diagram .diagram-venn-item-3 { --swatch: var(--diagram-3); }
+
+.diagram .diagram-venn-result {
+  padding: 20px 22px;
+  border: 1.5px solid var(--text-color);
+  border-radius: 14px;
+}
+
+.diagram .diagram-venn-result .diagram-title {
+  font-size: var(--heading-font-size-s);
+}
+
+.diagram .diagram-venn-result .diagram-desc {
+  color: var(--text-color);
+}
+
+@media (width >= 900px) {
+  .diagram.venn {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+/* flow */
+.diagram .diagram-flow-steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diagram .diagram-flow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 16px;
+  max-width: none;
+  padding-bottom: 28px;
+}
+
+.diagram .diagram-flow-step > :not(.diagram-flow-marker) {
+  grid-column: 2;
+}
+
+.diagram .diagram-flow-marker {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--link-color);
+  border-radius: 50%;
+  background: var(--background-color);
+  color: var(--link-color);
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* the connector: a line from each marker to the next, ending in an arrowhead */
+.diagram .diagram-flow-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  bottom: 4px;
+  left: 19.25px;
+  width: 1.5px;
+  background: var(--border-color);
+}
+
+.diagram .diagram-flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 15px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--border-color);
+  border-bottom: 1.5px solid var(--border-color);
+  transform: rotate(45deg);
+}
+
+.diagram .diagram-flow-step .diagram-title {
+  padding-top: 0.45em;
+}
+
+@media (width >= 900px) {
+  .diagram .diagram-flow-steps {
+    grid-template-rows: auto auto auto;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: 24px;
+  }
+
+  /* subgrid keeps every step's marker, title and text on shared rows */
+  .diagram .diagram-flow-step {
+    grid-row: span 3;
+    grid-template-columns: 1fr;
+    grid-template-rows: subgrid;
+    padding-bottom: 0;
+  }
+
+  .diagram .diagram-flow-step > :not(.diagram-flow-marker) {
+    grid-column: 1;
+  }
+
+  .diagram .diagram-flow-marker {
+    grid-row: auto;
+    margin-bottom: 14px;
+  }
+
+  .diagram .diagram-flow-step:not(:last-child)::before {
+    inset: 19.25px -16px auto 48px;
+    width: auto;
+    height: 1.5px;
+  }
+
+  .diagram .diagram-flow-step:not(:last-child)::after {
+    inset: 16px -15px auto auto;
+    transform: rotate(-45deg);
+  }
+
+  .diagram .diagram-flow-step .diagram-title {
+    padding-top: 0;
+  }
+}

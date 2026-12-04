@@ -63,6 +63,11 @@
   --badge-planned: oklch(93.5% 0.006 255deg);
   --badge-status: oklch(94% 0.055 80deg);
 
+  /* diagram circles: a teal, an ochre and the ink accent */
+  --diagram-color-1: oklch(50% 0.11 195deg);
+  --diagram-color-2: oklch(62% 0.13 70deg);
+  --diagram-color-3: oklch(50% 0.13 262deg);
+
   color-scheme: light dark;
 }
 
@@ -82,6 +87,9 @@
     --badge-customer-win: oklch(32% 0.06 155deg);
     --badge-planned: oklch(30% 0.01 255deg);
     --badge-status: oklch(34% 0.06 75deg);
+    --diagram-color-1: oklch(74% 0.1 195deg);
+    --diagram-color-2: oklch(78% 0.12 75deg);
+    --diagram-color-3: oklch(74% 0.11 262deg);
   }
 }
 
