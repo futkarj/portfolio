@@ -10,61 +10,78 @@
  * governing permissions and limitations under the License.
  */
 
+/*
+ * namerohit design tokens.
+ * Shares its type with futkar.com (Martel display, Mukta reading) so both of Rohit's sites read as
+ * one hand; this one swaps futkar's terracotta for a deep ink blue. Neutrals lean slightly cool
+ * toward that ink. OKLCH keeps light and dark steps perceptually even.
+ */
 :root {
   /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --background-color: oklch(98.4% 0.004 250deg);
+  --light-color: oklch(95.6% 0.008 250deg);
+  --dark-color: oklch(40% 0.02 255deg);
+  --text-color: oklch(22% 0.02 260deg);
+  --link-color: oklch(47% 0.15 262deg);
+  --link-hover-color: oklch(38% 0.14 262deg);
+  --selection-color: oklch(89% 0.05 262deg);
+  --focus-ring: 0 0 0 3px var(--background-color), 0 0 0 5px var(--link-color);
 
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  /* fonts: Martel for display, Mukta for reading */
+  --body-font-family: mukta, mukta-fallback, sans-serif;
+  --heading-font-family: martel, martel-fallback, serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-l: 1.25rem;
+  --body-font-size-m: 1.125rem;
+  --body-font-size-s: 1rem;
+  --body-font-size-xs: 0.9375rem;
+  --label-font-size: 0.8125rem;
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* heading sizes: fluid between phone and desktop */
+  --heading-font-size-xxl: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --heading-font-size-xl: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+  --heading-font-size-l: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --heading-font-size-m: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem);
+  --heading-font-size-s: 1.1875rem;
+  --heading-font-size-xs: 1.0625rem;
+
+  /* layout */
+  --measure: 66ch;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* nav height */
   --nav-height: 64px;
 
   /* portfolio */
-  --surface-color: white;
-  --border-color: #e2e2e2;
-  --muted-color: #5c5c5c;
-  --sidebar-width: 260px;
-  --badge-demo: #e8efff;
-  --badge-customer-win: #e6f5ec;
-  --badge-planned: #f0f0f0;
-  --badge-status: #fff4e0;
+  --surface-color: oklch(99.6% 0.002 250deg);
+  --border-color: oklch(89.5% 0.01 255deg);
+  --muted-color: oklch(45% 0.02 258deg);
+  --sidebar-width: 272px;
+  --badge-demo: oklch(93% 0.04 262deg);
+  --badge-customer-win: oklch(93.5% 0.045 155deg);
+  --badge-planned: oklch(93.5% 0.006 255deg);
+  --badge-status: oklch(94% 0.055 80deg);
+
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background-color: #121212;
-    --light-color: #1c1c1c;
-    --dark-color: #c8c8c8;
-    --text-color: #ededed;
-    --link-color: #8aa4ff;
-    --link-hover-color: #b3c4ff;
-    --surface-color: #1a1a1a;
-    --border-color: #2e2e2e;
-    --muted-color: #a3a3a3;
-    --badge-demo: #1e2a4a;
-    --badge-customer-win: #17321f;
-    --badge-planned: #2a2a2a;
-    --badge-status: #3a2f17;
+    --background-color: oklch(18% 0.012 260deg);
+    --light-color: oklch(21.5% 0.014 260deg);
+    --dark-color: oklch(82% 0.015 255deg);
+    --text-color: oklch(93.5% 0.008 250deg);
+    --link-color: oklch(76% 0.11 262deg);
+    --link-hover-color: oklch(85% 0.08 262deg);
+    --selection-color: oklch(38% 0.08 262deg);
+    --surface-color: oklch(21% 0.013 260deg);
+    --border-color: oklch(32% 0.016 260deg);
+    --muted-color: oklch(75% 0.015 255deg);
+    --badge-demo: oklch(32% 0.07 262deg);
+    --badge-customer-win: oklch(32% 0.06 155deg);
+    --badge-planned: oklch(30% 0.01 255deg);
+    --badge-status: oklch(34% 0.06 75deg);
   }
 }
 
@@ -72,13 +89,13 @@
 .badge {
   display: inline-block;
   margin: 0 6px 4px 0;
-  padding: 2px 10px;
+  padding: 0.2em 0.75em 0.1em;
   border-radius: 999px;
   background: var(--badge-status);
   color: var(--text-color);
-  font-size: 12px;
+  font-size: var(--label-font-size);
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .badge.badge-demo,
@@ -86,34 +103,24 @@
 .badge.badge-customer-win { background: var(--badge-customer-win); }
 .badge.badge-planned { background: var(--badge-planned); }
 
-/* fallback fonts */
+/* fallback fonts, metric-matched so the swap to the web fonts doesn't reflow the page */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
+  font-family: martel-fallback;
+  font-weight: 700;
+  size-adjust: 116.8%;
+  ascent-override: 96.8%;
+  descent-override: 48%;
+  line-gap-override: 0%;
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold');
 }
 
 @font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
+  font-family: mukta-fallback;
+  size-adjust: 91.7%;
+  ascent-override: 123.2%;
+  descent-override: 57.8%;
+  line-gap-override: 0%;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
 }
 
 body {
@@ -124,6 +131,27 @@ body {
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
   line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--link-color);
+  scrollbar-color: var(--border-color) var(--background-color);
+}
+
+::selection {
+  background-color: var(--selection-color);
+  color: var(--text-color);
+}
+
+:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--focus-ring);
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 body.appear {
@@ -143,6 +171,8 @@ header {
     z-index: 2;
     width: var(--sidebar-width);
     height: auto;
+    border-right: 1px solid var(--border-color);
+    background-color: var(--background-color);
   }
 
   main,
@@ -167,11 +197,13 @@ h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
   scroll-margin: 40px;
 }
 
@@ -188,8 +220,16 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+main p,
+main li,
+main dd,
+main blockquote {
+  max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 code,
@@ -221,6 +261,7 @@ a:any-link {
   color: var(--link-color);
   text-decoration: none;
   overflow-wrap: break-word;
+  transition: color 0.2s var(--ease-out);
 }
 
 a:hover {
@@ -371,6 +412,7 @@ main > .section > div {
 
 main > .section:first-of-type {
   margin-top: 0;
+  padding-top: clamp(16px, 4vw, 56px);
 }
 
 @media (width >= 900px) {
@@ -389,12 +431,44 @@ main .section.highlight {
 
 /* links inside running text are underlined, so they don't rely on color alone */
 main li a:any-link,
-footer p a:any-link {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
+footer p a:any-link,
 main p a:any-link:not(.button) {
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+main li a:any-link:hover,
+footer p a:any-link:hover,
+main p a:any-link:not(.button):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* home intro: the name is the headline, the promise is the lead */
+main > .section:first-of-type h1 {
+  margin-top: 0;
+  font-size: var(--heading-font-size-xxl);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+main > .section:first-of-type h1 + p {
+  max-width: 34em;
+  font-size: var(--body-font-size-l);
+  line-height: 1.5;
+}
+
+main > .section:first-of-type h1 + p strong {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

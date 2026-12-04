@@ -138,9 +138,11 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 header .nav-brand {
   grid-area: brand;
   flex-basis: 128px;
+  font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-s);
   font-weight: 700;
   line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 header nav .nav-brand img {
@@ -214,12 +216,11 @@ header nav .nav-sections ul > li > ul > li {
 
 /* sidebar: the Skills group stays open (it is not a dropdown) */
 header nav .nav-sections .nav-group-label {
-  margin: 16px 0 4px;
+  margin: 20px 0 6px;
   color: var(--muted-color);
-  font-size: 12px;
+  font-size: var(--label-font-size);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 header nav .nav-sections .nav-group > ul {
@@ -298,7 +299,7 @@ header nav a[aria-current='page'] {
   header .nav-wrapper {
     position: static;
     height: 100%;
-    border-right: 1px solid var(--border-color);
+    background-color: transparent;
   }
 
   header nav {
@@ -324,17 +325,26 @@ header nav a[aria-current='page'] {
 
   header nav .nav-sections ul {
     flex-direction: column;
-    gap: 8px;
+    gap: 2px;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li.nav-group > ul {
     display: flex;
+    margin: 0 0 20px;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li.nav-group > ul > li {
+    padding: 0;
   }
 
   header nav .nav-sections a:any-link {
     display: block;
-    padding: 2px 0;
+    padding: 4px 0;
     text-decoration: none;
+  }
+
+  header nav .nav-sections a[aria-current='page'] {
+    color: var(--link-color);
   }
 
   header nav .nav-sections a:hover {
