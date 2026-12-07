@@ -1,0 +1,32 @@
+/*
+ * Quote block: a pull quote, large serif text with a rule on the left.
+ * Sits inside the reading column, so it never breaks the line length.
+ */
+.quote {
+  margin: 2em 0;
+}
+
+.quote figure {
+  margin: 0;
+  padding: 0.25em 0 0.25em 1.25em;
+  border-left: 3px solid var(--link-color);
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.quote blockquote p {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.quote figcaption {
+  margin-top: 0.5em;
+  color: var(--muted-color);
+  font-size: var(--body-font-size-xs);
+}
