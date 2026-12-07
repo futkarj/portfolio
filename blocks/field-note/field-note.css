@@ -1,0 +1,44 @@
+/*
+ * Field note block: a small margin-note card, set apart from pull quotes.
+ * Quotes are large serif text with a blue rule; field notes are small sans text
+ * on a tinted card with a warm amber rule and an uppercase label.
+ */
+.field-note {
+  margin: 1.5em 0 2em;
+}
+
+.field-note aside {
+  padding: 0.875em 1.125em 1em;
+  border-left: 4px solid var(--diagram-color-2);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in oklch, var(--diagram-color-2) 9%, var(--background-color));
+}
+
+.field-note .field-note-label {
+  margin: 0 0 0.35em;
+  color: var(--muted-color);
+  font-size: var(--label-font-size);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.field-note .field-note-label span {
+  color: var(--text-color);
+}
+
+.field-note .field-note-body p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  line-height: 1.55;
+}
+
+.field-note .field-note-body p + p {
+  margin-top: 0.5em;
+}
+
+@media (width >= 900px) {
+  .field-note {
+    margin-left: 2.5em;
+  }
+}
