@@ -1,0 +1,56 @@
+/*
+ * Callout block: a quiet boxed summary (for example "Field notes" near the top of a post).
+ * Uses the site's surface, border and label tokens, so it follows light and dark mode.
+ */
+.callout {
+  margin: 2em 0;
+}
+
+.callout aside {
+  padding: 1.25em 1.5em;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--light-color);
+}
+
+.callout .callout-title {
+  margin: 0 0 0.75em;
+  color: var(--muted-color);
+  font-size: var(--label-font-size);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.callout .callout-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.callout .callout-list li {
+  margin: 0;
+  padding: 0.5em 0;
+  border-top: 1px solid var(--border-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+}
+
+.callout .callout-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.callout .callout-list li:last-child {
+  padding-bottom: 0;
+}
+
+.callout .callout-list strong {
+  font-weight: 700;
+}
+
+@media (width >= 600px) {
+  .callout aside {
+    padding: 1.5em 1.75em;
+  }
+}
