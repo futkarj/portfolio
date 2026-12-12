@@ -15,7 +15,7 @@ export default function decorate(block) {
   const figure = document.createElement('figure');
   const quote = document.createElement('blockquote');
   const p = document.createElement('p');
-  // keep inline formatting (italics for a phrase in another language, bold), drop wrapper paragraphs
+  // keep inline formatting (italics for another language, bold); drop wrapper paragraphs
   const inner = cell?.querySelector(':scope > p') || cell;
   if (text && inner) {
     p.append(...[...inner.childNodes].map((n) => n.cloneNode(true)));
