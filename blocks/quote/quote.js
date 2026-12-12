@@ -8,13 +8,19 @@
  */
 export default function decorate(block) {
   const rows = [...block.children];
-  const text = rows[0]?.textContent.trim() || '';
+  const cell = rows[0]?.querySelector(':scope > div') || rows[0];
+  const text = cell?.textContent.trim() || '';
   const source = rows[1]?.textContent.trim() || '';
 
   const figure = document.createElement('figure');
   const quote = document.createElement('blockquote');
   const p = document.createElement('p');
-  p.textContent = text;
+  // keep inline formatting (italics for a phrase in another language, bold), drop wrapper paragraphs
+  const inner = cell?.querySelector(':scope > p') || cell;
+  if (text && inner) {
+    p.append(...[...inner.childNodes].map((n) => n.cloneNode(true)));
+    p.normalize();
+  }
   quote.append(p);
   figure.append(quote);
 
