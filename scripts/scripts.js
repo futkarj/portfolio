@@ -10,6 +10,7 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  sampleRUM,
   getMetadata,
   toClassName,
 } from './aem.js';
@@ -210,10 +211,50 @@ export function decorateMain(main) {
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
+/**
+ * Minimal A/B test. Page metadata:
+ *   Experiment          = a short name, e.g. three-years
+ *   Experiment Variants = path of the challenger page, e.g. /drafts/three-years-b
+ * Each visitor gets one variant (50/50), kept in localStorage.
+ * ?experiment=control or ?experiment=challenger forces one for checking.
+ * The pick is sent to RUM as an 'experiment' checkpoint.
+ * @param {Element} main The page's main element
+ */
+async function runExperiment(main) {
+  const name = getMetadata('experiment');
+  const challengerPath = getMetadata('experiment-variants');
+  if (!name || !challengerPath) return;
+  const key = `experiment-${toClassName(name)}`;
+  const forced = new URLSearchParams(window.location.search).get('experiment');
+  let variant = ['control', 'challenger'].includes(forced) ? forced : null;
+  if (!variant) {
+    try { variant = localStorage.getItem(key); } catch (e) { /* storage blocked */ }
+  }
+  if (!['control', 'challenger'].includes(variant)) {
+    variant = Math.random() < 0.5 ? 'control' : 'challenger';
+    try { localStorage.setItem(key, variant); } catch (e) { /* storage blocked */ }
+  }
+  if (variant === 'challenger') {
+    try {
+      const path = new URL(challengerPath.trim(), window.location.origin).pathname;
+      const resp = await fetch(`${path.replace(/\/$/, '')}.plain.html`);
+      if (!resp.ok) throw new Error(resp.status);
+      main.innerHTML = await resp.text();
+      main.querySelectorAll(':scope div.metadata').forEach((m) => m.remove());
+    } catch (e) {
+      variant = 'control';
+    }
+  }
+  document.body.dataset.experiment = name;
+  document.body.dataset.variant = variant;
+  sampleRUM('experiment', { source: name, target: variant });
+}
+
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   const main = doc.querySelector('main');
   if (main) liftDraftMetadata(main);
+  if (main) await runExperiment(main);
   decorateTemplateAndTheme();
   if (main) {
     decorateMain(main);
